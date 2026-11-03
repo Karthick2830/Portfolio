@@ -15,127 +15,356 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: Personal
-  * Template URL: https://bootstrapmade.com/personal-free-resume-bootstrap-template/
-  * Updated: Mar 05 2025 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <link href="assets/css/norse.css" rel="stylesheet">
 </head>
 
-<body class="index-page">
+<body>
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
-        <h1 class="sitename">KARTHICK S</h1>
+  <header id="header" class="header">
+    <div class="container">
+      <a href="#home" class="logo" aria-label="Karthick S, home">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 31h8c-4-3-7-7-7-12a14 14 0 0 1 28 0c0 5-3 9-7 12h8"/><path d="M20 12v8M16 16h8" stroke-width="2"/></svg>
+        <span><b>KARTHICK S</b><small>Game Developer | 3D Artist</small></span>
       </a>
-
-      <nav id="navmenu" class="navmenu">
+      <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+      <nav class="nav" id="nav" aria-label="Primary">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="resume.html">Resume</a></li>
-          <!-- <li><a href="services.html">Services</a></li> -->
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <!-- <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li> -->
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        <span class="nav-ind" aria-hidden="true"></span>
       </nav>
-
     </div>
   </header>
 
-  <main class="main">
+  <main>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="layer far" data-speed="0.12"><svg viewBox="0 0 1600 700" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#b7c8da"/></linearGradient></defs><path d="M0,380 L0,220 L114,100 L229,12 L343,296 L457,101 L571,232 L686,49 L800,120 L914,234 L1029,371 L1143,-11 L1257,237 L1371,13 L1486,379 L1600,118 L1600,700 L0,700Z" fill="url(#g1)"/></svg></div>
+      <div class="layer mid" data-speed="0.22"><svg viewBox="0 0 1600 700" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc"/><stop offset="0.55" stop-color="#93a9c0"/></linearGradient></defs><path d="M0,420 L0,93 L89,183 L178,318 L267,399 L356,124 L444,236 L533,165 L622,343 L711,181 L800,268 L889,187 L978,380 L1067,225 L1156,322 L1244,152 L1333,171 L1422,95 L1511,284 L1600,221 L1600,700 L0,700Z" fill="url(#g2)"/></svg></div>
+      <div class="layer near" data-speed="0.34"><svg viewBox="0 0 1600 700" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ebf3"/><stop offset="0.55" stop-color="#6f8aa3"/></linearGradient></defs><path d="M0,470 L0,358 L73,367 L145,333 L218,355 L291,285 L364,458 L436,401 L509,311 L582,354 L655,425 L727,214 L800,381 L873,245 L945,379 L1018,282 L1091,441 L1164,283 L1236,305 L1309,304 L1382,329 L1455,276 L1527,458 L1600,259 L1600,700 L0,700Z" fill="url(#g3)"/></svg></div>
+      <div class="layer trees" data-speed="0.46"><svg viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20,300 L-20,300 L-9,274 L-15,274 L-6,249 L-10,249 L-4,224 L-5,224 L-1,198 L2,184 L6,198 L10,224 L9,224 L15,249 L11,249 L20,274 L14,274 L25,300 L25,300Z M17,300 L17,300 L26,260 L21,260 L28,221 L25,221 L30,182 L29,182 L32,142 L36,128 L39,142 L42,182 L41,182 L46,221 L43,221 L50,260 L45,260 L54,300 L54,300Z M57,300 L57,300 L69,262 L62,262 L72,224 L68,224 L75,185 L73,185 L77,147 L82,133 L86,147 L90,185 L88,185 L95,224 L91,224 L101,262 L94,262 L106,300 L106,300Z M87,300 L87,300 L94,268 L90,268 L95,236 L93,236 L96,203 L96,203 L98,171 L100,157 L102,171 L104,203 L104,203 L107,236 L105,236 L110,268 L106,268 L113,300 L113,300Z M125,300 L125,300 L139,275 L131,275 L142,250 L137,250 L145,224 L144,224 L148,199 L153,185 L158,199 L162,224 L161,224 L169,250 L164,250 L175,275 L167,275 L181,300 L181,300Z M159,300 L159,300 L166,278 L162,278 L167,255 L165,255 L169,232 L168,232 L170,210 L172,196 L175,210 L177,232 L176,232 L180,255 L178,255 L183,278 L179,278 L186,300 L186,300Z M176,300 L176,300 L185,268 L180,268 L187,235 L184,235 L189,202 L188,202 L191,170 L194,156 L198,170 L201,202 L200,202 L205,235 L202,235 L209,268 L204,268 L213,300 L213,300Z M197,300 L197,300 L206,265 L201,265 L209,230 L205,230 L211,196 L210,196 L213,161 L216,147 L219,161 L222,196 L221,196 L227,230 L223,230 L231,265 L226,265 L235,300 L235,300Z M214,300 L214,300 L225,275 L219,275 L227,250 L224,250 L230,224 L229,224 L232,199 L236,185 L240,199 L243,224 L242,224 L248,250 L245,250 L253,275 L247,275 L258,300 L258,300Z M228,300 L228,300 L240,276 L233,276 L243,252 L239,252 L246,227 L244,227 L248,203 L252,189 L257,203 L261,227 L259,227 L266,252 L262,252 L272,276 L265,276 L277,300 L277,300Z M255,300 L255,300 L264,277 L259,277 L265,254 L263,254 L267,230 L266,230 L269,207 L272,193 L275,207 L278,230 L277,230 L281,254 L279,254 L285,277 L280,277 L289,300 L289,300Z M293,300 L293,300 L302,278 L297,278 L305,255 L301,255 L307,232 L306,232 L309,210 L312,196 L315,210 L318,232 L317,232 L323,255 L319,255 L327,278 L322,278 L331,300 L331,300Z M331,300 L331,300 L344,280 L337,280 L347,260 L342,260 L349,241 L348,241 L352,221 L356,207 L361,221 L365,241 L364,241 L371,260 L366,260 L376,280 L369,280 L382,300 L382,300Z M349,300 L349,300 L360,263 L354,263 L363,226 L359,226 L365,188 L364,188 L368,151 L372,137 L375,151 L379,188 L378,188 L384,226 L380,226 L389,263 L383,263 L394,300 L394,300Z M377,300 L377,300 L384,278 L380,278 L386,257 L384,257 L388,236 L387,236 L390,214 L392,200 L394,214 L397,236 L396,236 L400,257 L398,257 L404,278 L400,278 L407,300 L407,300Z M391,300 L391,300 L404,282 L397,282 L407,265 L403,265 L410,248 L409,248 L413,230 L418,216 L422,230 L426,248 L425,248 L432,265 L428,265 L438,282 L431,282 L444,300 L444,300Z M411,300 L411,300 L424,276 L417,276 L426,252 L422,252 L429,227 L428,227 L432,203 L436,189 L440,203 L444,227 L443,227 L450,252 L446,252 L455,276 L448,276 L461,300 L461,300Z M430,300 L430,300 L443,277 L436,277 L446,254 L442,254 L449,232 L448,232 L452,209 L456,195 L461,209 L465,232 L464,232 L471,254 L467,254 L477,277 L470,277 L483,300 L483,300Z M453,300 L453,300 L462,276 L457,276 L464,252 L461,252 L466,229 L465,229 L468,205 L471,191 L474,205 L477,229 L476,229 L481,252 L478,252 L485,276 L480,276 L489,300 L489,300Z M484,300 L484,300 L498,261 L490,261 L500,222 L496,222 L504,183 L502,183 L506,144 L511,130 L516,144 L520,183 L518,183 L526,222 L522,222 L532,261 L524,261 L538,300 L538,300Z M518,300 L518,300 L526,277 L522,277 L528,254 L525,254 L530,230 L529,230 L531,207 L534,193 L537,207 L539,230 L538,230 L543,254 L540,254 L546,277 L542,277 L550,300 L550,300Z M554,300 L554,300 L562,270 L558,270 L564,240 L561,240 L566,211 L565,211 L567,181 L570,167 L573,181 L575,211 L574,211 L579,240 L576,240 L582,270 L578,270 L586,300 L586,300Z M577,300 L577,300 L584,271 L580,271 L585,242 L583,242 L586,213 L586,213 L588,184 L590,170 L592,184 L594,213 L594,213 L597,242 L595,242 L600,271 L596,271 L603,300 L603,300Z M604,300 L604,300 L612,278 L607,278 L613,256 L611,256 L615,234 L614,234 L617,212 L620,198 L622,212 L625,234 L624,234 L628,256 L626,256 L632,278 L627,278 L635,300 L635,300Z M626,300 L626,300 L633,272 L629,272 L635,244 L632,244 L636,216 L635,216 L638,188 L640,174 L642,188 L645,216 L644,216 L648,244 L645,244 L651,272 L647,272 L654,300 L654,300Z M649,300 L649,300 L662,263 L655,263 L665,226 L661,226 L668,190 L666,190 L671,153 L675,139 L679,153 L684,190 L682,190 L689,226 L685,226 L695,263 L688,263 L701,300 L701,300Z M681,300 L681,300 L688,264 L684,264 L689,227 L687,227 L690,190 L690,190 L692,154 L694,140 L696,154 L698,190 L698,190 L701,227 L699,227 L704,264 L700,264 L707,300 L707,300Z M716,300 L716,300 L728,272 L721,272 L731,244 L727,244 L733,215 L732,215 L736,187 L740,173 L744,187 L748,215 L747,215 L753,244 L749,244 L759,272 L752,272 L764,300 L764,300Z M732,300 L732,300 L741,271 L736,271 L743,242 L740,242 L745,214 L744,214 L747,185 L750,171 L752,185 L755,214 L754,214 L759,242 L756,242 L763,271 L758,271 L767,300 L767,300Z M772,300 L772,300 L781,267 L776,267 L783,234 L780,234 L785,202 L784,202 L787,169 L790,155 L792,169 L795,202 L794,202 L799,234 L796,234 L803,267 L798,267 L807,300 L807,300Z M808,300 L808,300 L817,277 L812,277 L819,254 L816,254 L821,230 L820,230 L823,207 L826,193 L829,207 L832,230 L831,230 L836,254 L833,254 L840,277 L835,277 L844,300 L844,300Z M837,300 L837,300 L847,260 L842,260 L850,220 L846,220 L852,180 L851,180 L854,140 L858,126 L861,140 L864,180 L863,180 L869,220 L865,220 L873,260 L868,260 L878,300 L878,300Z M856,300 L856,300 L863,274 L859,274 L864,249 L862,249 L866,224 L865,224 L867,198 L870,184 L872,198 L874,224 L873,224 L877,249 L875,249 L880,274 L876,274 L883,300 L883,300Z M870,300 L870,300 L884,259 L876,259 L887,218 L882,218 L890,176 L889,176 L893,135 L898,121 L903,135 L907,176 L906,176 L914,218 L909,218 L920,259 L912,259 L926,300 L926,300Z M895,300 L895,300 L908,270 L901,270 L911,240 L907,240 L914,209 L913,209 L917,179 L922,165 L926,179 L930,209 L929,209 L936,240 L932,240 L942,270 L935,270 L948,300 L948,300Z M909,300 L909,300 L920,258 L914,258 L922,215 L919,215 L925,172 L923,172 L927,130 L930,116 L934,130 L938,172 L936,172 L942,215 L939,215 L947,258 L941,258 L952,300 L952,300Z M936,300 L936,300 L945,270 L940,270 L947,241 L944,241 L949,212 L948,212 L951,182 L954,168 L958,182 L961,212 L960,212 L965,241 L962,241 L969,270 L964,270 L973,300 L973,300Z M968,300 L968,300 L981,282 L974,282 L984,264 L980,264 L987,247 L985,247 L990,229 L994,215 L998,229 L1003,247 L1001,247 L1008,264 L1004,264 L1014,282 L1007,282 L1020,300 L1020,300Z M996,300 L996,300 L1003,260 L999,260 L1004,220 L1002,220 L1006,180 L1005,180 L1007,140 L1010,126 L1012,140 L1014,180 L1013,180 L1017,220 L1015,220 L1020,260 L1016,260 L1023,300 L1023,300Z M1015,300 L1015,300 L1026,276 L1020,276 L1029,252 L1025,252 L1031,229 L1030,229 L1034,205 L1038,191 L1041,205 L1045,229 L1044,229 L1050,252 L1046,252 L1055,276 L1049,276 L1060,300 L1060,300Z M1032,300 L1032,300 L1044,275 L1038,275 L1047,250 L1043,250 L1050,224 L1049,224 L1053,199 L1057,185 L1061,199 L1065,224 L1064,224 L1071,250 L1067,250 L1076,275 L1070,275 L1082,300 L1082,300Z M1072,300 L1072,300 L1086,268 L1078,268 L1089,236 L1084,236 L1092,203 L1091,203 L1095,171 L1100,157 L1105,171 L1109,203 L1108,203 L1116,236 L1111,236 L1122,268 L1114,268 L1128,300 L1128,300Z M1097,300 L1097,300 L1108,271 L1102,271 L1110,242 L1106,242 L1112,214 L1111,214 L1114,185 L1118,171 L1122,185 L1125,214 L1124,214 L1130,242 L1126,242 L1134,271 L1128,271 L1139,300 L1139,300Z M1127,300 L1127,300 L1136,258 L1131,258 L1137,216 L1135,216 L1139,173 L1138,173 L1141,131 L1144,117 L1147,131 L1150,173 L1149,173 L1153,216 L1151,216 L1157,258 L1152,258 L1161,300 L1161,300Z M1155,300 L1155,300 L1162,264 L1158,264 L1164,228 L1161,228 L1165,191 L1165,191 L1167,155 L1170,141 L1172,155 L1174,191 L1174,191 L1178,228 L1175,228 L1181,264 L1177,264 L1184,300 L1184,300Z M1192,300 L1192,300 L1204,271 L1198,271 L1207,242 L1203,242 L1210,212 L1209,212 L1213,183 L1217,169 L1221,183 L1225,212 L1224,212 L1231,242 L1227,242 L1236,271 L1230,271 L1242,300 L1242,300Z M1215,300 L1215,300 L1222,269 L1218,269 L1223,238 L1221,238 L1225,206 L1224,206 L1226,175 L1228,161 L1231,175 L1233,206 L1232,206 L1236,238 L1234,238 L1239,269 L1235,269 L1242,300 L1242,300Z M1231,300 L1231,300 L1239,272 L1235,272 L1241,244 L1238,244 L1243,215 L1242,215 L1244,187 L1247,173 L1250,187 L1252,215 L1251,215 L1256,244 L1253,244 L1259,272 L1255,272 L1263,300 L1263,300Z M1261,300 L1261,300 L1272,271 L1266,271 L1275,242 L1271,242 L1277,213 L1276,213 L1280,184 L1284,170 L1287,184 L1291,213 L1290,213 L1296,242 L1292,242 L1301,271 L1295,271 L1306,300 L1306,300Z M1279,300 L1279,300 L1288,274 L1283,274 L1290,248 L1287,248 L1292,221 L1291,221 L1294,195 L1297,181 L1300,195 L1303,221 L1302,221 L1307,248 L1304,248 L1311,274 L1306,274 L1315,300 L1315,300Z M1315,300 L1315,300 L1326,280 L1320,280 L1328,260 L1325,260 L1331,239 L1329,239 L1333,219 L1336,205 L1340,219 L1344,239 L1342,239 L1348,260 L1345,260 L1353,280 L1347,280 L1358,300 L1358,300Z M1338,300 L1338,300 L1350,272 L1343,272 L1352,245 L1348,245 L1355,218 L1354,218 L1358,190 L1362,176 L1365,190 L1369,218 L1368,218 L1375,245 L1371,245 L1380,272 L1373,272 L1385,300 L1385,300Z M1361,300 L1361,300 L1369,280 L1364,280 L1370,260 L1368,260 L1372,240 L1371,240 L1374,220 L1376,206 L1379,220 L1382,240 L1381,240 L1385,260 L1383,260 L1389,280 L1384,280 L1392,300 L1392,300Z M1395,300 L1395,300 L1402,260 L1398,260 L1404,219 L1402,219 L1406,178 L1405,178 L1408,138 L1410,124 L1412,138 L1415,178 L1414,178 L1418,219 L1416,219 L1422,260 L1418,260 L1425,300 L1425,300Z M1431,300 L1431,300 L1440,267 L1435,267 L1442,234 L1439,234 L1444,202 L1443,202 L1446,169 L1448,155 L1451,169 L1454,202 L1453,202 L1458,234 L1455,234 L1462,267 L1457,267 L1466,300 L1466,300Z M1450,300 L1450,300 L1462,281 L1455,281 L1465,262 L1461,262 L1468,243 L1466,243 L1470,224 L1474,210 L1479,224 L1483,243 L1481,243 L1488,262 L1484,262 L1494,281 L1487,281 L1499,300 L1499,300Z M1466,300 L1466,300 L1477,266 L1471,266 L1480,231 L1476,231 L1482,196 L1481,196 L1485,162 L1488,148 L1492,162 L1496,196 L1495,196 L1501,231 L1497,231 L1506,266 L1500,266 L1511,300 L1511,300Z M1492,300 L1492,300 L1499,275 L1495,275 L1500,250 L1498,250 L1502,225 L1501,225 L1503,200 L1506,186 L1508,200 L1510,225 L1509,225 L1513,250 L1511,250 L1516,275 L1512,275 L1519,300 L1519,300Z M1529,300 L1529,300 L1540,272 L1534,272 L1543,243 L1539,243 L1545,214 L1544,214 L1548,186 L1552,172 L1555,186 L1559,214 L1558,214 L1564,243 L1560,243 L1569,272 L1563,272 L1574,300 L1574,300Z M1569,300 L1569,300 L1578,268 L1573,268 L1579,236 L1577,236 L1581,204 L1580,204 L1583,172 L1586,158 L1589,172 L1592,204 L1591,204 L1595,236 L1593,236 L1599,268 L1594,268 L1603,300 L1603,300Z M1603,300 L1603,300 L1613,278 L1607,278 L1615,256 L1612,256 L1617,234 L1616,234 L1619,212 L1622,198 L1626,212 L1629,234 L1628,234 L1633,256 L1630,256 L1638,278 L1632,278 L1642,300 L1642,300Z M1618,300 L1618,300 L1632,262 L1624,262 L1635,224 L1630,224 L1638,187 L1636,187 L1641,149 L1646,135 L1650,149 L1655,187 L1653,187 L1661,224 L1656,224 L1667,262 L1659,262 L1673,300 L1673,300Z M1633,300 L1633,300 L1646,267 L1639,267 L1649,234 L1644,234 L1651,200 L1650,200 L1654,167 L1658,153 L1663,167 L1667,200 L1666,200 L1673,234 L1668,234 L1678,267 L1671,267 L1684,300 L1684,300Z" fill="#22313b"/></svg></div>
+      <canvas id="snow" aria-hidden="true"></canvas>
 
-      <img src="assets/img/ProfileDP.png" alt="" data-aos="fade-in">
+      <div class="container hero-grid">
+        <div class="hero-rail" aria-hidden="true">
+          <span class="rail-num">01</span>
+          <span class="rail-line"></span>
+          <span class="rail-tag">HOME</span>
+        </div>
 
-      <div class="container" data-aos="zoom-out" data-aos-delay="100">
-        <h2>KARTHICK S</h2>
-        <p>I'm <span class="typed" data-typed-items="Game Developer,Unity Certified Associate Artist"></span><span class="typed-cursor typed-cursor--blink"></span></p>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/skarthick--s" target="_blank" rel="noopener" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="https://karthick_s.artstation.com/" target="_blank" rel="noopener" title="ArtStation"><i class="bi bi-palette"></i></a>
+        <div class="hero-main">
+          <h1><span class="hello">Hello,</span><span class="iam">I'M KARTHICK S</span></h1>
+          <p class="hero-role"><span class="typed" data-typed-items="Game Developer,Unity Certified Associate Artist"></span></p>
+          <p class="hero-quote">Crafting immersive games and 3D Models using Unity, Blender, and creativity.</p>
+
+          <div class="hero-thumbs">
+          <a href="#portfolio" class="hero-thumb" title="Medieval Market"><img src="assets/img/portfolio/thumbs/cinematic-medieval-market-environment-design.webp" alt="Medieval Market" loading="lazy"></a>
+          <a href="#portfolio" class="hero-thumb" title="Area of a Circular Cone"><img src="assets/img/portfolio/thumbs/area-of-circular-cone.webp" alt="Area of a Circular Cone" loading="lazy"></a>
+          <a href="#portfolio" class="hero-thumb" title="Campfire adventure"><img src="assets/img/portfolio/thumbs/campfire-adventure.webp" alt="Campfire adventure" loading="lazy"></a>
+          <a href="#portfolio" class="hero-thumb" title="MK 203 Grenade"><img src="assets/img/portfolio/thumbs/mk203.webp" alt="MK 203 Grenade" loading="lazy"></a>
+          </div>
+
+          <div class="hero-foot">
+            <a class="hero-link" href="#portfolio">View Portfolio <i class="bi bi-arrow-right"></i></a>
+            <div class="social">
+              <a href="https://www.linkedin.com/in/skarthick--s" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="https://karthick_s.artstation.com/" target="_blank" rel="noopener" title="ArtStation" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
+            </div>
+          </div>
         </div>
       </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll down"><i></i>Scroll Down</a>
+    </section>
 
-    </section><!-- /Hero Section -->
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-title reveal"><h2>About Me</h2><div class="divider"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4 4-4zM12 14l4 4-4 4-4-4 4-4zM2 12l4-4 4 4-4 4-4-4zM14 12l4-4 4 4-4 4-4-4z"/></svg></div></div>
+
+        <div class="about-wrap">
+          <div class="about-photo reveal">
+            <div class="frame"><img class="pf" src="assets/img/profikeaboutusable.png" alt="Karthick S" loading="lazy"></div>
+            <div class="banner"><img src="assets/img/unity-certified-associate-artist.png" alt="Unity Certified Associate: Artist badge"></div>
+          </div>
+          <div class="about-content panel reveal">
+            <h3>Game Developer &amp; 3D Artist.</h3>
+            <p class="tag">Crafting immersive games and 3D Models using Unity, Blender, and creativity.</p>
+            <div class="cert-line"><i class="bi bi-patch-check-fill" style="color:var(--red);font-size:28px"></i> <span>Unity Certified Associate: Artist</span></div>
+            <ul class="facts">
+              <li><strong>Birthday:</strong> 28 September 2002</li>
+              <li><strong>Age:</strong> 24</li>
+              <li><strong>Phone:</strong> +91 8220774610</li>
+              <li><strong>Degree:</strong> Undergraduate</li>
+              <li><strong>City:</strong> Coimbatore, Tamil Nadu</li>
+              <li><strong>Email:</strong> karthickselvamkarthickselvam5@gmail.com</li>
+              <li><strong>Freelance:</strong> Available</li>
+            </ul>
+            <p>A digital artisan crafting realms with code and imagination. From wireframes to wondrous worlds, I build interactive stories, one pixel at a time. Whether you're seeking adventure in virtual reality or battling through stylized fantasy lands—I bring dreams to life.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4 4-4zM12 14l4 4-4 4-4-4 4-4zM2 12l4-4 4 4-4 4-4-4zM14 12l4-4 4 4-4 4-4-4z"/></svg> Core Skills</h3>
+        <div class="bars">
+          <div class="bar reveal"><div class="top"><span>Unity</span><i>80%</i></div><div class="track"><div class="fill" data-w="80" role="progressbar" aria-label="Unity" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div></div></div>
+          <div class="bar reveal"><div class="top"><span>Unreal</span><i>60%</i></div><div class="track"><div class="fill" data-w="60" role="progressbar" aria-label="Unreal" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div></div></div>
+          <div class="bar reveal"><div class="top"><span>Blender</span><i>90%</i></div><div class="track"><div class="fill" data-w="90" role="progressbar" aria-label="Blender" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div></div>
+          <div class="bar reveal"><div class="top"><span>C#</span><i>75%</i></div><div class="track"><div class="fill" data-w="75" role="progressbar" aria-label="C#" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div></div></div>
+          <div class="bar reveal"><div class="top"><span>Python</span><i>80%</i></div><div class="track"><div class="fill" data-w="80" role="progressbar" aria-label="Python" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div></div></div>
+          <div class="bar reveal"><div class="top"><span>Animation/CMS</span><i>90%</i></div><div class="track"><div class="fill" data-w="90" role="progressbar" aria-label="Animation/CMS" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div></div>
+          <div class="bar reveal"><div class="top"><span>Photoshop</span><i>55%</i></div><div class="track"><div class="fill" data-w="55" role="progressbar" aria-label="Photoshop" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div></div></div>
+        </div>
+
+        <h3 class="sub-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4 4-4zM12 14l4 4-4 4-4-4 4-4zM2 12l4-4 4 4-4 4-4-4zM14 12l4-4 4 4-4 4-4-4z"/></svg> I'm Interested In</h3>
+        <div class="rune-tiles">
+          <div class="tile reveal"><i class="bi bi-eye"></i>Gameplay Mechanics</div>
+          <div class="tile reveal"><i class="bi bi-infinity"></i>Level Design</div>
+          <div class="tile reveal"><i class="bi bi-mortarboard"></i>Character Animation</div>
+          <div class="tile reveal"><i class="bi bi-nut"></i>VR &amp; AR Experiences</div>
+          <div class="tile reveal"><i class="bi bi-shuffle"></i>World Building</div>
+          <div class="tile reveal"><i class="bi bi-star"></i>Procedural Generation</div>
+          <div class="tile reveal"><i class="bi bi-x-diamond"></i>Real-Time Rendering</div>
+          <div class="tile reveal"><i class="bi bi-camera-video"></i>Cinematic Cutscenes</div>
+        </div>
+
+        <div class="stats">
+          <div class="reveal"><i class="bi bi-emoji-smile"></i><span class="num" data-end="10">0</span><p>Happy Clients</p></div>
+          <div class="reveal"><i class="bi bi-journal-richtext"></i><span class="num" data-end="15">0</span><p>Projects</p></div>
+          <div class="reveal"><i class="bi bi-headset"></i><span class="num" data-end="750">0</span><p>Hours Of Support</p></div>
+          <div class="reveal"><i class="bi bi-people"></i><span class="num" data-end="5">0</span><p>Hard Workers</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="section alt">
+      <div class="container">
+        <div class="section-title reveal"><h2>Resume</h2><div class="divider"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4 4-4zM12 14l4 4-4 4-4-4 4-4zM2 12l4-4 4 4-4 4-4-4zM14 12l4-4 4 4-4 4-4-4z"/></svg></div></div>
+
+        <div class="grid-2">
+          <div class="resume-col">
+            <h3 class="rt reveal">Summary</h3>
+            <div class="ritem panel reveal">
+              <h4>Karthick S</h4>
+              <p><em>Innovative and passionate Game Developer and 3D Artist with a focus on building immersive and engaging experiences. Skilled in Unity, Blender, and VR/AR development, I bring creative ideas to life through interactive design, storytelling, and technical expertise. I love crafting games that not only entertain but also leave an impact</em></p>
+              <ul class="plain-list"><li>Coimbatore, Tamil Nadu</li><li>+91 8220774610</li><li>karthickselvamkarthickselvam5@gmail.com</li></ul>
+            </div>
+
+            <h3 class="rt reveal">Education</h3>
+            <div class="ritem panel reveal">
+              <h4>Bachelor of Computer Science and Engineering</h4>
+              <h5>2020 - 2024</h5>
+              <p><em>PA College of Engineering and Technology, Pollachi, Coimbatore</em></p>
+              <p>I completed my Bachelor of Engineering in Computer Science and Engineering, where I learned the fundamentals of programming, software development, and computer systems. The degree helped me build a strong technical foundation and practical skills through hands-on projects and coursework.</p>
+            </div>
+            <div class="ritem panel reveal">
+              <h4>HSC</h4>
+              <h5>2019 - 2020</h5>
+              <p><em>Ananya Vidhyalaya Matric Hr. Sec. School, Pollachi</em></p>
+            </div>
+
+            <h3 class="rt reveal">Certifications</h3>
+            <div class="ritem panel achievement reveal">
+              <img src="assets/img/unity-certified-associate-artist.png" alt="Unity Certified Associate: Artist badge">
+              <div><span class="unlocked">ACHIEVEMENT UNLOCKED</span><h4>Unity Certified Associate: Artist</h4></div>
+            </div>
+
+            <h3 class="rt reveal">Technical Skills</h3>
+            <div class="ritem panel reveal"><h4>Game &amp; App Development:</h4><ul class="chips"><li>Unity 3D, Unity XR Toolkit, AR Foundation, Meta XR SDK</li><li>OpenXR, VR Interaction Systems, Input Systems</li><li>Game Physics, Raycasting, Scene Management</li><li>Lightmapping and occlusion culling in Unity</li><li>Cross-platform Development (Android, PC, VR)</li></ul></div>
+            <div class="ritem panel reveal"><h4>Programming Skills</h4><ul class="chips"><li>C# (Unity)</li><li>Python</li><li>HTML/CSS</li></ul></div>
+            <div class="ritem panel reveal"><h4>Unreal Engine 5</h4><ul class="chips"><li>Medieval Environment and Level Design</li><li>PCG (Procedural Content Generation)</li><li>Material Creation and Setup</li><li>Lighting and Scene Composition</li><li>Animation Basics</li><li>Blueprint Visual Scripting – Fundamentals</li><li>Asset Placement and Environment Optimization</li><li>Real-Time Rendering</li></ul></div>
+            <div class="ritem panel reveal"><h4>3D &amp; Animation Tools:</h4><ul class="chips"><li>Blender (Modeling, Rigging, Animation)</li><li>Unity Animator Controller, Timeline, and Animation Events</li></ul></div>
+            <div class="ritem panel reveal"><h4>Version Control &amp; Collaboration:</h4><ul class="chips"><li>Git, GitHub</li></ul></div>
+          </div>
+
+          <div class="resume-col">
+            <h3 class="rt reveal">Professional Experience</h3>
+            <div class="timeline">
+              <div class="ritem panel reveal">
+                <h4>Unity Developer and 3D artist</h4>
+                <h5>Company: AllReal</h5><h5>2024 - Present</h5>
+                <p><em>Coimbatore, Tamil Nadu</em></p>
+                <ul>
+                  <li>Worked on multiple AR, VR, and MR projects using Unity, XR Toolkit, and AR Foundation.</li>
+                  <li>Developed interactive training simulations, educational games, and immersive experiences for various platforms including Android, PC, and VR headsets.</li>
+                  <li>Built prototypes and proof-of-concepts for internal R&amp;D and client pitches.</li>
+                  <li>Collaborated with designers and other developers to deliver high-quality projects on time.</li>
+                  <li>Designed and animated 3D models using Blender and integrated them into Unity projects.</li>
+                </ul>
+              </div>
+              <div class="ritem panel reveal">
+                <h4>3D Artist (Resource Person – Project Basis)</h4>
+                <h5>Company: HCL Technologies</h5><h5>July 2024 - December 2024</h5>
+                <p><em>Thiruporur, Chennai</em></p>
+                <ul>
+                  <li>Worked as a 3D Artist for a specialized project under HCL as a resource person.</li>
+                  <li>Collaborated with the development and design team to ensure models met project specifications and performance requirements.</li>
+                  <li>Created high-quality 3D models and assets for use in simulations and interactive environments.</li>
+                </ul>
+              </div>
+              <div class="ritem panel reveal">
+                <h4>AR/VR &amp; Blender Trainer</h4>
+                <h5>Mode: Workshops, Seminars, Hands-on Sessions (Students &amp; Faculty)</h5>
+                <ul>
+                  <li>Conducted hands-on training sessions on AR/VR development using Unity and 3D modeling with Blender for students and faculty across various engineering and design institutions.</li>
+                  <li>Delivered Faculty Development Programs (FDPs) focused on integrating emerging technologies like AR, VR, and Mixed Reality into academic curriculum and research.</li>
+                  <li>Guided participants through Blender workflows for creating game-ready assets including modeling, rigging, texturing, and animation.</li>
+                  <li>Helped educators and students develop mini-projects and prototypes, encouraging project-based learning and innovation.</li>
+                  <li>Shared insights on current trends, real-world applications, and tools used in the AR/VR industry.</li>
+                </ul>
+                <h5>Colleges &amp; Institutions Trained:</h5>
+                <ul class="plain-list"><li>Coimbatore Institute of Technology (CIT)</li><li>Sri Ramakrishna Engineering College</li><li>Sri Ramakrishna Institute of Technology (SRIT)</li><li>Sethu Institute of Technology Madurai</li><li>Sri Shakthi Institute of Engineering and Technology (SIET)</li><li>Anna University Chennai</li><li>Sathyabama Institute of Science and Technology, Chennai</li><li>Dr. N.G.P. Institute of Technology, Coimbatore</li><li>Aarupadai Veedu Institute of Technology (AVIT)</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-title reveal"><h2>Portfolio</h2><div class="divider"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4 4-4zM12 14l4 4-4 4-4-4 4-4zM2 12l4-4 4 4-4 4-4-4zM14 12l4-4 4 4-4 4-4-4z"/></svg></div>
+          <p style="max-width:720px;margin:18px auto 0">I’m a Unity developer and 3D artist with experience in creating AR/VR applications, interactive simulations, and game projects. My portfolio showcases my work in Unity development, Blender modeling and animation, and the training sessions I’ve conducted for students and faculty in immersive technologies.</p>
+        </div>
+
+        <ul class="filters reveal">
+        <li><button type="button" data-filter="*" class="active">All</button></li>
+        <li><button type="button" data-filter="app">App</button></li>
+        <li><button type="button" data-filter="Unreal">Unreal</button></li>
+        <li><button type="button" data-filter="Blender">Blender</button></li>
+        </ul>
+
+        <div class="projects" id="projects">
+        <article class="card reveal" tabindex="0" data-cat="app Unreal" data-title="Medieval Market" data-tags="App | Unreal" data-link="https://drive.google.com/file/d/1-m0QxIkh75eErg7ctE8OJp_nWBDK5hr4/view?usp=sharing" data-type="video">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/cinematic-medieval-market-environment-design.webp" alt="Medieval Market" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>Medieval Market</h4><span>App &middot; Unreal</span></div>
+            <button class="go" type="button" aria-label="View details: Medieval Market"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        <article class="card reveal" tabindex="0" data-cat="app" data-title="Campfire adventure" data-tags="App | Unity" data-link="https://drive.google.com/file/d/1_3S5erHN1HisuF2rOv6_r3rsqlXPsa-2/view?usp=sharing" data-type="video">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/campfire-adventure.webp" alt="Campfire adventure" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>Campfire adventure</h4><span>App &middot; Unity</span></div>
+            <button class="go" type="button" aria-label="View details: Campfire adventure"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        <article class="card reveal" tabindex="0" data-cat="app" data-title="Area of a Circular Cone" data-tags="App | Unity" data-link="https://drive.google.com/file/d/1X4Uyv-8ycLb36nroWycCws5S7pVjxqYk/view?usp=sharing" data-type="video">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/area-of-circular-cone.webp" alt="Area of a Circular Cone" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>Area of a Circular Cone</h4><span>App &middot; Unity</span></div>
+            <button class="go" type="button" aria-label="View details: Area of a Circular Cone"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        <article class="card reveal" tabindex="0" data-cat="app" data-title="Pingpong" data-tags="App | Unity" data-link="https://drive.google.com/file/d/1liVVzVGXmzVuf5JhcpmIiFj3ZfKMGAkU/view?usp=sharing" data-type="video">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/pingpong.webp" alt="Pingpong" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>Pingpong</h4><span>App &middot; Unity</span></div>
+            <button class="go" type="button" aria-label="View details: Pingpong"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        <article class="card reveal" tabindex="0" data-cat="app" data-title="IcicleQuest" data-tags="App | Unity" data-link="https://mega.nz/file/F6UzTK4Q#YBwmA3Lh-YqdKS2wOgeheY75cPAX8BEW-DYxAkNfMnY" data-type="video">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/iciclequest.webp" alt="IcicleQuest" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>IcicleQuest</h4><span>App &middot; Unity</span></div>
+            <button class="go" type="button" aria-label="View details: IcicleQuest"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        <article class="card reveal" tabindex="0" data-cat="Blender" data-title="MK 203 Grenade" data-tags="3D Modeling | Blender" data-link="assets/img/portfolio/MK203.png" data-type="image">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/mk203.webp" alt="MK 203 Grenade" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>MK 203 Grenade</h4><span>3D Modeling &middot; Blender</span></div>
+            <button class="go" type="button" aria-label="View details: MK 203 Grenade"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        <article class="card reveal" tabindex="0" data-cat="Blender" data-title="Knife" data-tags="3D Modeling | Blender" data-link="assets/img/portfolio/Knife.png" data-type="image">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/knife.webp" alt="Knife" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>Knife</h4><span>3D Modeling &middot; Blender</span></div>
+            <button class="go" type="button" aria-label="View details: Knife"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        <article class="card reveal" tabindex="0" data-cat="Blender" data-title="M84 Stun Grenade" data-tags="3D Modeling | Blender" data-link="assets/img/M84 Stun Granede.png" data-type="image">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/m84-stun-granede.webp" alt="M84 Stun Grenade" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>M84 Stun Grenade</h4><span>3D Modeling &middot; Blender</span></div>
+            <button class="go" type="button" aria-label="View details: M84 Stun Grenade"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt">
+      <div class="container">
+        <div class="section-title reveal"><h2>Contact</h2><div class="divider"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4 4-4zM12 14l4 4-4 4-4-4 4-4zM2 12l4-4 4 4-4 4-4-4zM14 12l4-4 4 4-4 4-4-4z"/></svg></div></div>
+
+        <div class="info-grid">
+          <div class="info panel reveal"><span class="ic"><i class="bi bi-geo-alt"></i></span><div><h3>Address</h3><p>Coimbatore,Tamil Nadu</p></div></div>
+          <div class="info panel reveal"><span class="ic"><i class="bi bi-telephone"></i></span><div><h3>Call Me</h3><p>+91 8220774610</p></div></div>
+          <div class="info panel reveal"><span class="ic"><i class="bi bi-envelope"></i></span><div><h3>Email Us</h3><p>karthickselvamkarthickselvam5@gmail.com</p></div></div>
+          <div class="info panel reveal"><span class="ic"><i class="bi bi-share"></i></span><div><h3>Social Profiles</h3>
+            <div class="social">
+              <a href="https://www.linkedin.com/in/skarthick--s" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="https://karthick_s.artstation.com/" target="_blank" rel="noopener" title="ArtStation" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
+            </div></div></div>
+        </div>
+
+        <form action="forms/contact.php" method="post" class="php-email-form panel form-panel reveal">
+          <div class="form-grid">
+            <div><input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required></div>
+            <div><input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required></div>
+            <div class="full"><input type="text" name="subject" placeholder="Subject" aria-label="Subject" required></div>
+            <div class="full"><textarea name="message" rows="6" placeholder="Message" aria-label="Message" required></textarea></div>
+            <div class="full form-foot">
+              <div class="loading">Loading</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Your message has been sent. Thank you!</div>
+              <button class="btn btn-red" type="submit"><i class="bi bi-send"></i> Send Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
 
   </main>
 
-  <footer id="footer" class="footer dark-background">
+  <footer id="footer" class="footer">
     <div class="container">
-      <h3 class="sitename">Personal</h3>
+      <h3 class="sitename">Karthick S</h3>
       <p>Passionate game developer and 3D artist crafting immersive experiences. Connect with me on social platforms below.</p>
-      <div class="social-links d-flex justify-content-center">
-        <a href="https://www.linkedin.com/in/skarthick--s" target="_blank" rel="noopener" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-        <a href="https://karthick_s.artstation.com/" target="_blank" rel="noopener" title="ArtStation"><i class="bi bi-palette"></i></a>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/skarthick--s" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="https://karthick_s.artstation.com/" target="_blank" rel="noopener" title="ArtStation" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
       </div>
-      <div class="container">
-        <div class="copyright">
-          <span>Copyright</span> <strong class="px-1 sitename">Personal</strong> <span>All Rights Reserved</span>
-        </div>
-      </div>
+      <div class="copyright"><span>Copyright</span> <strong>Karthick S</strong> <span>All Rights Reserved</span></div>
     </div>
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#home" class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="modal-box">
+      <button class="modal-close" type="button" aria-label="Close">&times;</button>
+      <img alt="">
+      <div class="modal-body"><h3></h3><div class="tags"></div></div>
+    </div>
+  </div>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/norse.js"></script>
 </body>
 
 </html>

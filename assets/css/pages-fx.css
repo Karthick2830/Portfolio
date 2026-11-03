@@ -1,0 +1,361 @@
+/*--------------------------------------------------------------
+# Shared page layers: RPG panels for About / Resume / Contact,
+# page transition, particles, cursor ring, quest modal.
+--------------------------------------------------------------*/
+:root {
+  --panel-bg: linear-gradient(145deg, rgba(31, 42, 68, 0.72), rgba(19, 26, 46, 0.82));
+  --panel-border: rgba(106, 90, 205, 0.55);
+  --energy: #4FC3F7;
+}
+
+/* ---------- global layers ---------- */
+#fx-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.main, .footer, .header { position: relative; }
+.header { z-index: 997; }
+
+.fx-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid rgba(79, 195, 247, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100000;
+  transition: width 0.2s, height 0.2s, margin 0.2s, background 0.2s, border-color 0.2s;
+  mix-blend-mode: screen;
+}
+.fx-cursor-ring.hot {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-color: #A855F7;
+  background: rgba(168, 85, 247, 0.15);
+}
+
+/* page transition: shadow wipe */
+.fx-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #131A2E, #080B18 70%);
+  opacity: 0;
+}
+.fx-wipe.in { animation: fx-wipe-in 0.55s ease-out forwards; }
+.fx-wipe.out { opacity: 1; animation: fx-wipe-out 0.7s ease-out forwards; }
+@keyframes fx-wipe-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fx-wipe-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* scroll reveal (only when JS has marked the page) */
+.fx-reveal-on .fx-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fx-reveal-on .fx-reveal.fx-in { opacity: 1; transform: none; }
+
+/* animated section divider */
+.section-title h2::after, .resume .resume-title::after {
+  background-size: 200% 100%;
+  animation: fx-divider 4s linear infinite;
+}
+@keyframes fx-divider { to { background-position: -200% 0; } }
+
+/* ---------- ABOUT: character profile ---------- */
+.about .content,
+.about .col-lg-4 {
+  position: relative;
+}
+
+.about .content {
+  padding: 30px 34px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 0 36px rgba(106, 90, 205, 0.18), inset 0 0 40px rgba(79, 195, 247, 0.05);
+  backdrop-filter: blur(8px);
+}
+.about .content::before, .about .content::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--energy);
+}
+.about .content::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.about .content::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+.about .col-lg-4 img {
+  position: relative;
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.3);
+  animation: fx-float 6s ease-in-out infinite;
+}
+@keyframes fx-float { 50% { transform: translateY(-8px); } }
+
+.about .content ul li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.skills .skills-content {
+  padding: 28px 30px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- RESUME: status window ---------- */
+.resume .resume-title {
+  font-family: var(--hud-font);
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin: 10px 0 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(79, 195, 247, 0.35);
+}
+
+.resume .resume-item {
+  padding: 20px 24px 18px 26px;
+  margin-bottom: 22px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-left: 3px solid var(--energy);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.resume .resume-item:hover {
+  transform: translateX(4px);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.25);
+}
+.resume .resume-item::before { display: none; }
+.resume .resume-item:last-child { padding-bottom: 18px; }
+
+/* technical skills become ability chips */
+.resume .resume-item > li {
+  display: inline-block;
+  list-style: none;
+  margin: 4px 6px 4px 0;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: var(--default-color);
+  background: rgba(79, 195, 247, 0.08);
+  border: 1px solid rgba(79, 195, 247, 0.4);
+  border-radius: 3px;
+  transition: 0.25s;
+}
+.resume .resume-item > li:hover {
+  background: rgba(79, 195, 247, 0.25);
+  box-shadow: 0 0 14px rgba(79, 195, 247, 0.35);
+}
+
+/* certification = unlocked achievement */
+.resume .achievement {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-left-color: var(--accent-color);
+  background:
+    linear-gradient(145deg, rgba(168, 85, 247, 0.22), rgba(19, 26, 46, 0.85));
+}
+.resume .achievement img {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.6));
+}
+.resume .achievement h4 { margin-bottom: 2px; }
+.resume .achievement .unlocked {
+  font-family: var(--hud-font);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--energy);
+}
+
+/* ---------- CONTACT: guild communication terminal ---------- */
+.contact .info-item {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(6px);
+  transition: 0.3s;
+}
+.contact .info-item:hover {
+  border-color: var(--energy);
+  box-shadow: 0 0 26px rgba(79, 195, 247, 0.25);
+}
+.contact .info-item h3 { font-family: var(--hud-font); font-size: 14px; letter-spacing: 3px; }
+.contact .info-item p { color: var(--muted-color); }
+
+.contact .php-email-form {
+  position: relative;
+  margin-top: 30px;
+  padding: 54px 34px 34px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.contact .php-email-form::before {
+  content: "// GUILD COMMUNICATION TERMINAL";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 11px 20px;
+  font-family: var(--hud-font);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--energy);
+  background: rgba(8, 11, 24, 0.75);
+  border-bottom: 1px solid var(--panel-border);
+}
+.contact .php-email-form::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  background: linear-gradient(90deg, transparent, rgba(79, 195, 247, 0.9), transparent) 0 0 / 40% 2px no-repeat;
+  animation: fx-border-run 4s linear infinite;
+  pointer-events: none;
+}
+@keyframes fx-border-run { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+.contact .php-email-form input:focus,
+.contact .php-email-form textarea:focus {
+  outline: none;
+  border-color: var(--energy);
+  box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.15), 0 0 18px rgba(79, 195, 247, 0.25);
+}
+
+.contact .php-email-form button[type="submit"] {
+  position: relative;
+  padding: 13px 44px;
+  color: #fff;
+  background: linear-gradient(90deg, #6A5ACD, #A855F7);
+  border: 0;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.5);
+  overflow: hidden;
+}
+.contact .php-email-form button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: fx-shine 3.2s ease-in-out infinite;
+}
+@keyframes fx-shine { 60%, 100% { left: 140%; } }
+
+/* ---------- PORTFOLIO: quest modal + details button ---------- */
+.quest-details {
+  position: absolute;
+  left: 50%;
+  bottom: 46px;
+  transform: translateX(-50%);
+  padding: 7px 18px;
+  font-family: var(--hud-font);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(168, 85, 247, 0.25);
+  border: 1px solid var(--accent-color);
+  cursor: pointer;
+  transition: 0.25s;
+  white-space: nowrap;
+}
+.quest-details:hover { background: var(--accent-color); box-shadow: 0 0 18px rgba(168, 85, 247, 0.7); }
+
+.quest-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999980;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 7, 15, 0.86);
+  backdrop-filter: blur(8px);
+}
+.quest-modal.open { display: flex; animation: fx-wipe-in 0.3s ease-out; }
+
+.quest-box {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--panel-bg), #0e1424;
+  background-color: #0e1424;
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 0 60px rgba(168, 85, 247, 0.3);
+}
+.quest-box img { display: block; width: 100%; max-height: 52vh; object-fit: cover; }
+.quest-body { padding: 24px 30px 30px; }
+.quest-body h3 { font-size: 26px; margin: 0 0 12px; }
+.quest-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.quest-tags span {
+  padding: 4px 12px;
+  font-family: var(--hud-font);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--energy);
+  border: 1px solid rgba(79, 195, 247, 0.5);
+}
+.quest-link {
+  display: inline-block;
+  padding: 11px 28px;
+  font-family: var(--hud-font);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(90deg, #6A5ACD, #A855F7);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+.quest-link:hover { color: #fff; transform: translateY(-2px); }
+.quest-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+  line-height: 1;
+  color: #fff;
+  background: rgba(8, 11, 24, 0.8);
+  border: 1px solid var(--panel-border);
+  cursor: pointer;
+}
+.quest-close:hover { background: var(--accent-color); }
+
+@media (max-width: 768px) {
+  .about .content { padding: 22px 20px; }
+  .contact .php-email-form { padding: 54px 18px 24px; }
+  .fx-cursor-ring { display: none; }
+}
+
+@media (hover: none) { .fx-cursor-ring { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal-on .fx-reveal { opacity: 1; transform: none; transition: none; }
+  .section-title h2::after, .resume .resume-title::after,
+  .about .col-lg-4 img, .contact .php-email-form::after,
+  .contact .php-email-form button[type="submit"]::after { animation: none; }
+  #fx-particles { display: none; }
+}
