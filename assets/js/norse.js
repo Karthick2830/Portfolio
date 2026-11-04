@@ -269,33 +269,91 @@
   buildDots();
   layout();
 
-  // ---------- project modal ----------
+  // ---------- project modal (content comes from projects.js) ----------
   const modal = $('#modal');
-  const mImg = $('img', modal);
-  const mTitle = $('h3', modal);
+  const mMain = $('.m-main', modal);
+  const mThumbs = $('.m-thumbs', modal);
+  const mTitle = $('#m-title', modal);
   const mTags = $('.tags', modal);
-  const mBody = $('.modal-body', modal);
+  const mSections = $('.m-sections', modal);
+  const mActions = $('.m-actions', modal);
   const mClose = $('.modal-close', modal);
   let lastFocus = null;
 
-  function openModal(card) {
-    const isImage = card.getAttribute('data-type') === 'image';
-    const link = card.getAttribute('data-link');
-    mImg.src = isImage ? link : $('img', card).getAttribute('src');
-    mImg.alt = card.getAttribute('data-title');
-    mTitle.textContent = card.getAttribute('data-title');
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function section(label, node) {
+    const wrap = el('div', 'm-sec');
+    wrap.appendChild(el('h4', '', label));
+    wrap.appendChild(node);
+    mSections.appendChild(wrap);
+  }
+  function chipList(items) {
+    const ul = el('ul', 'chips');
+    items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    return ul;
+  }
+
+  function showShot(src, alt) { mMain.src = src; mMain.alt = alt; }
+
+  function openModal(id, trigger) {
+    const d = (window.PROJECTS || {})[id];
+    const card = $('.card[data-id="' + id + '"]');
+    if (!d || !card) return;
+
+    mTitle.textContent = d.title;
     mTags.innerHTML = '';
-    card.getAttribute('data-tags').split(' | ').forEach(function (t) {
-      const s = document.createElement('span'); s.textContent = t; mTags.appendChild(s);
+    (d.kind || '').split(' · ').forEach(function (t) { mTags.appendChild(el('span', '', t)); });
+
+    // screenshots
+    const shots = d.screenshots && d.screenshots.length ? d.screenshots : [$('img', card).getAttribute('src')];
+    showShot(shots[0], d.title);
+    mThumbs.innerHTML = '';
+    mThumbs.style.display = shots.length > 1 ? 'flex' : 'none';
+    shots.forEach(function (src, i) {
+      const b = el('button', i === 0 ? 'on' : '');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Screenshot ' + (i + 1));
+      const im = document.createElement('img'); im.src = src; im.alt = ''; b.appendChild(im);
+      b.addEventListener('click', function () {
+        showShot(src, d.title);
+        $$('button', mThumbs).forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+      mThumbs.appendChild(b);
     });
-    const old = $('.btn', mBody); if (old) old.remove();
-    if (!isImage) {
-      const a = document.createElement('a');
-      a.className = 'btn btn-red'; a.href = link; a.target = '_blank'; a.rel = 'noopener';
-      a.innerHTML = 'View Project <i class="bi bi-box-arrow-up-right"></i>';
-      mBody.appendChild(a);
+
+    // optional sections: only rendered when the data exists
+    mSections.innerHTML = '';
+    if (d.overview) section('Overview', el('p', '', d.overview));
+    if (d.contribution && d.contribution.length) {
+      const ul = el('ul', 'plain-list');
+      d.contribution.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+      section('My Contribution', ul);
     }
-    lastFocus = document.activeElement;
+    if (d.tools && d.tools.length) section('Tools', chipList(d.tools));
+    if (d.workflow && d.workflow.length) {
+      const ol = el('ol', 'steps');
+      d.workflow.forEach(function (t) { ol.appendChild(el('li', '', t)); });
+      section('Workflow', ol);
+    }
+    if (d.challenges) section('Challenges', el('p', '', d.challenges));
+    if (d.skills && d.skills.length) section(d.skillsLabel || 'Skills', chipList(d.skills));
+
+    // external video link
+    mActions.innerHTML = '';
+    const link = card.getAttribute('data-link');
+    if (card.getAttribute('data-type') === 'video' && link) {
+      const a = el('a', 'btn btn-red');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<i class="bi bi-play-circle"></i> Watch Video';
+      mActions.appendChild(a);
+    }
+
+    lastFocus = trigger || document.activeElement;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
     mClose.focus();
@@ -305,13 +363,20 @@
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
+
   cards.forEach(function (c) {
-    c.addEventListener('click', function () {
-      if (c.classList.contains('is-active')) openModal(c);
+    function act() {
+      if (c.classList.contains('is-active')) openModal(c.getAttribute('data-id'), c);
       else go(visible.indexOf(c));
-    });
-    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (c.classList.contains('is-active')) openModal(c); else go(visible.indexOf(c)); } });
+    }
+    c.addEventListener('click', act);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
   });
+
+  // featured environment panel
+  const featBtn = $('.f-open');
+  if (featBtn) featBtn.addEventListener('click', function () { openModal('medieval-market', featBtn); });
+
   mClose.addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function (e) {
