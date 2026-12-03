@@ -272,6 +272,7 @@
   // ---------- project modal (content comes from projects.js) ----------
   const modal = $('#modal');
   const mMain = $('.m-main', modal);
+  const mVideo = $('.m-video', modal);
   const mThumbs = $('.m-thumbs', modal);
   const mTitle = $('#m-title', modal);
   const mTags = $('.tags', modal);
@@ -298,7 +299,17 @@
     return ul;
   }
 
-  function showShot(src, alt) { mMain.src = src; mMain.alt = alt; }
+  function showShot(src, alt, isVideo) {
+    mVideo.hidden = !isVideo;
+    mMain.hidden = !!isVideo;
+    if (isVideo) {
+      if (mVideo.getAttribute('src') !== src) mVideo.src = src;
+      mVideo.play().catch(function () {});
+    } else {
+      mVideo.pause();
+      mMain.src = src; mMain.alt = alt;
+    }
+  }
 
   function openModal(id, trigger) {
     const d = (window.PROJECTS || {})[id];
@@ -310,17 +321,19 @@
     (d.kind || '').split(' · ').forEach(function (t) { mTags.appendChild(el('span', '', t)); });
 
     // screenshots
-    const shots = d.screenshots && d.screenshots.length ? d.screenshots : [$('img', card).getAttribute('src')];
-    showShot(shots[0], d.title);
+    const shots = (d.screenshots && d.screenshots.length ? d.screenshots : [$('img', card).getAttribute('src')])
+      .map(function (src) { return { src: src, thumb: src }; });
+    if (d.video) shots.unshift({ src: d.video, thumb: d.poster || shots[0].src, video: true });
+    showShot(shots[0].src, d.title, shots[0].video);
     mThumbs.innerHTML = '';
     mThumbs.style.display = shots.length > 1 ? 'flex' : 'none';
-    shots.forEach(function (src, i) {
-      const b = el('button', i === 0 ? 'on' : '');
+    shots.forEach(function (s, i) {
+      const b = el('button', ((i === 0 ? 'on' : '') + (s.video ? ' is-video' : '')).trim());
       b.type = 'button';
-      b.setAttribute('aria-label', 'Screenshot ' + (i + 1));
-      const im = document.createElement('img'); im.src = src; im.alt = ''; b.appendChild(im);
+      b.setAttribute('aria-label', s.video ? 'Gameplay video' : 'Screenshot ' + (i + 1));
+      const im = document.createElement('img'); im.src = s.thumb; im.alt = ''; b.appendChild(im);
       b.addEventListener('click', function () {
-        showShot(src, d.title);
+        showShot(s.src, d.title, s.video);
         $$('button', mThumbs).forEach(function (x) { x.classList.toggle('on', x === b); });
       });
       mThumbs.appendChild(b);
@@ -359,6 +372,7 @@
     mClose.focus();
   }
   function closeModal() {
+    mVideo.pause();
     modal.classList.remove('open');
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
@@ -376,6 +390,14 @@
   // featured environment panel
   const featBtn = $('.f-open');
   if (featBtn) featBtn.addEventListener('click', function () { openModal('medieval-market', featBtn); });
+
+  // hero game reel: opens the same project modal; respects reduced motion
+  const reel = $('.reel-media');
+  if (reel) {
+    const reelVideo = $('video', reel);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { reelVideo.removeAttribute('autoplay'); reelVideo.pause(); }
+    reel.addEventListener('click', function () { reelVideo.pause(); openModal('bottle-boat-racers', reel); });
+  }
 
   mClose.addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });

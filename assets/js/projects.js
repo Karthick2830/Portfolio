@@ -7,6 +7,7 @@
  *   contribution : ["bullet", "bullet"]
  *   workflow     : ["step", "step"]
  *   challenges   : "text"
+ *   video        : "path.mp4"  (shown first in the gallery; poster: "image" for its thumb)
  */
 window.PROJECTS = {
   'medieval-market': {
@@ -26,6 +27,31 @@ window.PROJECTS = {
     screenshots: [
       'assets/img/portfolio/medieval-market-unreal.png',
       'assets/img/portfolio/Cinematic Medieval Market Environment Design.png'
+    ]
+  },
+  'bottle-boat-racers': {
+    title: 'Bottle Boat Racers',
+    kind: 'Unity · Racing Game',
+    overview: 'A 3D arcade racer built in Unity where toy boats race inside giant glass bottles, jars and a spiral glass coil. Players pick up power-ups, dodge hurricanes, whirlpools, sharks and T-Rexes, and race rival boats to the finish gate in the bottle neck. Plays in the browser on desktop and mobile.',
+    contribution: [
+      '20-level campaign in 4 chapters, with 3 stars per level and a boss race at the end of each chapter',
+      '8 race maps, including the Coil Tube: a track that spirals downward inside a glass coil',
+      'Power-ups (Turbo, Shield, Mines, homing Torpedoes) and a boost meter earned by perfect starts, close calls, slipstreaming and smooth landings',
+      'Hit slow motion, ghost racing against your best run, and a rival for each map',
+      '5 boats with colours, patterns and upgrades, plus daily missions, challenges and rewards',
+      'Keyboard and touch controls for desktop and phones'
+    ],
+    tools: ['Unity', 'C#', 'WebGL'],
+    video: 'assets/video/bottle-boat-racers.mp4',
+    poster: 'assets/img/portfolio/bottle-boat-racers-poster.jpg',
+    screenshots: [
+      'assets/img/portfolio/bottle-boat-racers-cover.jpg',
+      'assets/img/portfolio/bottle-boat-racers-spiral-race.jpg',
+      'assets/img/portfolio/bottle-boat-racers-slow-motion.jpg',
+      'assets/img/portfolio/bottle-boat-racers-dino-jar.jpg',
+      'assets/img/portfolio/bottle-boat-racers-campaign.jpg',
+      'assets/img/portfolio/bottle-boat-racers-customize.jpg',
+      'assets/img/portfolio/bottle-boat-racers-home.jpg'
     ]
   },
   'campfire-adventure': {
@@ -83,6 +109,18 @@ window.PROJECTS = {
     overview: 'A VR training experience built in Unity where the user assembles an FM radio kit step by step, guided by on-screen prompts.',
     tools: ['Unity', 'VR'],
     screenshots: ['assets/img/portfolio/radio-kit-assembling-vr.png']
+  },
+  'sledgehammer': {
+    title: 'Sledgehammer',
+    kind: '3D Art · Blender',
+    overview: 'A sledgehammer modelled and textured in Blender, with a rusted steel head, a wooden handle and a wedge, rendered in a stone-walled workshop scene.',
+    tools: ['Blender'],
+    screenshots: [
+      'assets/img/portfolio/sledgehammer-1.jpg',
+      'assets/img/portfolio/sledgehammer-2.jpg',
+      'assets/img/portfolio/sledgehammer-3.jpg',
+      'assets/img/portfolio/sledgehammer-wireframe.jpg'
+    ]
   },
   'mk203': {
     title: 'MK 203 Grenade',

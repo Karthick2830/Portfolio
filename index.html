@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/norse.css?v=20261104" rel="stylesheet">
+  <link href="assets/css/norse.css?v=20261203" rel="stylesheet">
 </head>
 
 <body>
@@ -79,6 +79,15 @@
               <a href="https://karthick_s.artstation.com/" target="_blank" rel="noopener" title="ArtStation" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
             </div>
           </div>
+        </div>
+
+        <div class="hero-reel">
+          <span class="reel-eyebrow">Latest Game &middot; Unity</span>
+          <button class="reel-media" type="button" aria-label="View details: Bottle Boat Racers">
+            <video src="assets/video/bottle-boat-racers.mp4" poster="assets/img/portfolio/bottle-boat-racers-poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
+            <span class="reel-open"><i class="bi bi-arrows-angle-expand"></i></span>
+          </button>
+          <div class="reel-cap"><h3>Bottle Boat Racers</h3><span>Race toy boats inside giant bottles, jars and a spiral glass coil.</span></div>
         </div>
       </div>
       <a class="scroll-hint" href="#about" aria-label="Scroll down"><i></i>Scroll Down</a>
@@ -259,6 +268,13 @@
             <button class="go" type="button" aria-label="View details: Medieval Market"><i class="bi bi-arrow-right"></i></button>
           </div>
         </article>
+        <article class="card" tabindex="0" data-id="bottle-boat-racers" data-cat="unity" data-title="Bottle Boat Racers" data-tags="Unity" data-link="assets/img/portfolio/bottle-boat-racers-cover.jpg" data-type="image" data-tint="122,150,40">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/bottle-boat-racers.webp" alt="Bottle Boat Racers" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>Bottle Boat Racers</h4><span>Unity &middot; Racing Game</span></div>
+            <button class="go" type="button" aria-label="View details: Bottle Boat Racers"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
         <article class="card" tabindex="0" data-id="campfire-adventure" data-cat="unity" data-title="Campfire adventure" data-tags="Unity" data-link="https://drive.google.com/file/d/1_3S5erHN1HisuF2rOv6_r3rsqlXPsa-2/view?usp=sharing" data-type="video" data-tint="132,73,18">
           <div class="thumb"><img src="assets/img/portfolio/thumbs/campfire-adventure.webp" alt="Campfire adventure" loading="lazy"></div>
           <div class="cap">
@@ -313,6 +329,13 @@
           <div class="cap">
             <div><h4>Radio kit Assembling training VR</h4><span>XR / VR &middot; Unity</span></div>
             <button class="go" type="button" aria-label="View details: Radio kit Assembling training VR"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+        <article class="card" tabindex="0" data-id="sledgehammer" data-cat="art3d" data-title="Sledgehammer" data-tags="3D Art | Blender" data-link="assets/img/portfolio/sledgehammer-1.jpg" data-type="image" data-tint="112,86,64">
+          <div class="thumb"><img src="assets/img/portfolio/thumbs/sledgehammer.webp" alt="Sledgehammer" loading="lazy"></div>
+          <div class="cap">
+            <div><h4>Sledgehammer</h4><span>3D Art &middot; Blender</span></div>
+            <button class="go" type="button" aria-label="View details: Sledgehammer"><i class="bi bi-arrow-right"></i></button>
           </div>
         </article>
         <article class="card" tabindex="0" data-id="mk203" data-cat="art3d" data-title="MK 203 Grenade" data-tags="3D Art | Blender" data-link="assets/img/portfolio/MK203.png" data-type="image" data-tint="73,72,66">
@@ -398,7 +421,7 @@
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
     <div class="modal-box">
       <button class="modal-close" type="button" aria-label="Close">&times;</button>
-      <div class="m-media"><img class="m-main" alt=""><div class="m-thumbs"></div></div>
+      <div class="m-media"><img class="m-main" alt=""><video class="m-video" controls playsinline preload="none" hidden></video><div class="m-thumbs"></div></div>
       <div class="modal-body">
         <div class="tags"></div>
         <h3 id="m-title"></h3>
@@ -412,8 +435,8 @@
   <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="assets/js/projects.js?v=20261104"></script>
-  <script src="assets/js/norse.js?v=20261104"></script>
+  <script src="assets/js/projects.js?v=20261203"></script>
+  <script src="assets/js/norse.js?v=20261203"></script>
 </body>
 
 </html>
