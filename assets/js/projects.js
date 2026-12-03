@@ -122,6 +122,17 @@ window.PROJECTS = {
       'assets/img/portfolio/sledgehammer-wireframe.jpg'
     ]
   },
+  'spanner': {
+    title: 'Spanner',
+    kind: '3D Art · Blender',
+    overview: 'A combination spanner modelled in Blender, with a 12-point ring end and an open end, shown with two materials (chipped rust and bare textured steel) on a wooden plank floor.',
+    tools: ['Blender'],
+    screenshots: [
+      'assets/img/portfolio/spanner-1.jpg',
+      'assets/img/portfolio/spanner-2.jpg',
+      'assets/img/portfolio/spanner-wireframe.jpg'
+    ]
+  },
   'mk203': {
     title: 'MK 203 Grenade',
     kind: '3D Art · Blender',
